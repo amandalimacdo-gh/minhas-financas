@@ -53,6 +53,7 @@ h1 i{font-weight:500;color:var(--rose)}
 .panel h3{font:700 19px 'Fraunces',serif;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .panel h3 small{font:500 13px 'DM Sans',sans-serif;color:var(--mut)}
 .grid{display:grid;gap:16px}
+.grid>*{min-width:0}
 .g2{grid-template-columns:1.25fr 1fr}
 .g3{grid-template-columns:repeat(3,1fr)}
 .hero{background:linear-gradient(135deg,#6f52e0,#9b6cf0 55%,#d77bc8);color:#fff;border-radius:26px;padding:24px;box-shadow:0 18px 40px -20px #6f52e0;position:relative;overflow:hidden}
@@ -123,7 +124,7 @@ h1 i{font-weight:500;color:var(--rose)}
 input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{border:1px solid var(--line);background:var(--field);border-radius:12px;padding:9px 11px;min-height:40px;min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--lil);outline-offset:0;border-color:transparent}
 .search{flex:1 1 180px;max-width:280px}
-dialog{border:0;border-radius:26px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,10,60,.5);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog{margin:auto;border:0;border-radius:26px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,10,60,.5);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:rgba(25,18,45,.45);backdrop-filter:blur(3px)}
 .dlg{padding:22px;display:flex;flex-direction:column;gap:12px}
 .dlg h2{font:700 24px 'Fraunces',serif;display:flex;justify-content:space-between;align-items:center}
@@ -213,6 +214,32 @@ td.mo{text-transform:capitalize}
 .sim .fld{flex:1 1 120px}
 .kbd{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mut)}
 footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
+.hero.warn{background:linear-gradient(135deg,#b06a12,#e09a00 60%,#f0b85a)}
+[data-theme=dark] .hero.warn{background:linear-gradient(135deg,#7a4f12,#9c6a12 60%,#a8782c)}
+.linkb{color:inherit;text-decoration:underline;font-weight:600;padding:0}
+.wbtn{background:#fff;color:#4b33b8;box-shadow:none}
+.warnbox{background:var(--warnbg)}
+.dtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 13px 'DM Sans',sans-serif}
+.dtools .seg button{padding:5px 11px}
+.dt th,.dt td{padding:7px 8px}
+.dt .dn{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dt .dn b{font:700 15px 'Fraunces',serif;min-width:20px}
+.dt .dn>span:not(.pill){color:var(--mut);font-size:12px;min-width:26px}
+.dt td.bal{font-weight:700}
+.dt .z{color:var(--line)}
+.drow.past td{color:var(--mut)}
+.drow.past td.bal{color:var(--ink)}
+.drow.today td{background:var(--rose2)}
+.drow.neg td{background:color-mix(in srgb,var(--badbg) 70%,transparent)}
+.drow.neg td.bal{color:var(--outT)}
+.drow.low td.bal{color:var(--warn)}
+.drow.open td{background:var(--bg)}
+.ddet td{background:var(--bg);padding:2px 10px 14px;text-align:left;white-space:normal;cursor:default}
+tbody tr.ddet:hover td{background:var(--bg)}
+.ddet .list{background:var(--card);border-radius:14px;padding:4px 8px}
+.ckp{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:12px;padding:6px 10px;max-height:200px;overflow:auto}
+.ckp .chk{padding:4px 0}
+.ckp .grow{flex:1;min-width:0}
 @media(max-width:900px){.g2,.g3{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
  body{padding-left:12px;padding-right:12px;padding-bottom:150px}
@@ -261,6 +288,7 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
 </header>
 <nav class="seg tabs" id="tabs" aria-label="Seções">
  <button data-t="home"><span class="ti">🏠</span><span class="tl">Resumo</span></button>
+ <button data-t="day"><span class="ti">📅</span><span class="tl">Diário</span></button>
  <button data-t="tx"><span class="ti">🧾</span><span class="tl">Lançamentos</span></button>
  <button data-t="fixed"><span class="ti">🔁</span><span class="tl">Fixos</span></button>
  <button data-t="fc"><span class="ti">📈</span><span class="tl">Previsão</span></button>
@@ -340,6 +368,17 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
  <div class="acts"><button type="button" class="btn danger" id="gDel" hidden>Excluir</button><span class="grow"></span><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Salvar</button></div>
 </form></dialog>
 
+<dialog id="dCk"><form class="dlg" id="fCk" method="dialog" autocomplete="off">
+ <h2><span>🏦 Conferir saldo</span><button type="button" data-close aria-label="Fechar">×</button></h2>
+ <p class="hint">Abra o app do banco e digite quanto tem na conta agora. Esse valor vira o ponto de partida do dia a dia e da previsão.</p>
+ <label class="fld"><span>Saldo na conta agora</span><input type="text" id="ckVal" class="money" inputmode="decimal" placeholder="R$ 0,00" required></label>
+ <label class="chk"><input type="checkbox" id="ckNeg"> A conta está no negativo (cheque especial)</label>
+ <div id="ckPend"></div>
+ <div class="note" id="ckNote"></div>
+ <label class="chk" id="ckDiffW" hidden><input type="checkbox" id="ckDiff"> <span id="ckDiffL"></span></label>
+ <div class="acts"><span class="grow"></span><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Salvar saldo</button></div>
+</form></dialog>
+
 <dialog id="dImp" class="wide"><div class="dlg">
  <h2><span>📄 Importar fatura</span><button type="button" data-close aria-label="Fechar">×</button></h2>
  <div id="impBody"></div>
@@ -384,7 +423,7 @@ const toInput=n=>n?(Number.isInteger(r2(n))?String(r2(n)):r2(n).toFixed(2)).repl
 /* ---------- dados ---------- */
 const CAT_COLORS=['#6f52e0','#e0605e','#2a9db0','#e09a00','#d4589b','#3b8be0','#4fb8a0','#8a6d3b','#9b6cf0','#5c6b7a'];
 const defaults=()=>({v:1,
- settings:{balance:0,balanceMonth:curYM(),varMode:'budget'},
+ settings:{balance:0,balanceMonth:curYM(),varMode:'budget',floor:0,cardDebit:true},
  cats:[
   {id:'moradia',name:'Moradia',emoji:'🏠',color:'#6f52e0',kind:'out',budget:0},
   {id:'mercado',name:'Mercado',emoji:'🛒',color:'#2a9db0',kind:'out',budget:0},
@@ -412,14 +451,15 @@ function norm(d){
  d.fixed.forEach(f=>{f.ov=f.ov||{};f.done=f.done||{};f.every=+f.every||1;f.day=+f.day||1});
  d.tx.forEach(t=>{t.n=Math.max(1,+t.n||1);t.paidN=t.paidN||{}});
  d.goals.forEach(g=>{g.done=g.done||{}});
+ d.checkins=Array.isArray(d.checkins)?d.checkins.filter(c=>c&&/^\d{4}-\d{2}-\d{2}$/.test(c.date)&&Number.isFinite(+c.value)):[];
  return d;
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=norm(S);
-let ui={tab:'home',ym:curYM(),filter:'all',q:'',horizon:12,priv:false,sim:null};
-try{Object.assign(ui,JSON.parse(localStorage.getItem(UIKEY))||{},{ym:curYM(),q:'',sim:null})}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(UIKEY,JSON.stringify({tab:ui.tab,filter:ui.filter,horizon:ui.horizon,priv:ui.priv,impMode:ui.impMode}))}catch(e){}};
+let ui={tab:'home',ym:curYM(),filter:'all',q:'',horizon:12,priv:false,sim:null,dayOpen:null,dayCompact:false};
+try{Object.assign(ui,JSON.parse(localStorage.getItem(UIKEY))||{},{ym:curYM(),q:'',sim:null,dayOpen:null})}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(UIKEY,JSON.stringify({tab:ui.tab,filter:ui.filter,horizon:ui.horizon,priv:ui.priv,impMode:ui.impMode,dayCompact:ui.dayCompact}))}catch(e){}};
 const cat=id=>S.cats.find(c=>c.id===id)||{id:'?',name:'Sem categoria',emoji:'•',color:'#8a8499',kind:'out'};
 const card=id=>S.cards.find(c=>c.id===id);
 
@@ -510,11 +550,84 @@ function summary(ym,extra){
 }
 // saldo projetado no fim de cada mês, a partir do saldo inicial
 function balanceAt(ym,simFn){
+ // com uma conferência de saldo, ela vira o ponto de partida (o que já estava pago nela não conta de novo)
+ const ck=lastCk(),cy=ck&&ck.date.slice(0,7);
+ if(ck&&ym>=cy){
+  const seen=new Set(ck.seen||[]);let b=+ck.value;
+  for(const i of itemsFor(cy).concat(simFn&&simFn(cy)||[]))if(!seen.has(i.key))b+=sgn(i);
+  if(cy>=curYM())b-=summary(cy,simFn&&simFn(cy)).reserve;
+  for(let m=ymAdd(cy,1);m<=ym;m=ymAdd(m,1))b+=summary(m,simFn&&simFn(m)).left;
+  return r2(b);
+ }
  const st=S.settings.balanceMonth||curYM();
  if(ym<st)return null;
  let b=+S.settings.balance||0;
  for(let m=st;m<=ym;m=ymAdd(m,1))b+=summary(m,simFn&&simFn(m)).left;
  return r2(b);
+}
+/* ---------- método do dia a dia (inspirado na Planilha do Breno) ----------
+ Extrato do mês dia a dia, com o saldo do banco e o "saldo livre" (banco − compras no cartão ainda não pagas:
+ o cartão tratado como débito). As conferências de saldo (check-ins) servem de âncora para tudo. */
+const DSH=['dom','seg','ter','qua','qui','sex','sáb'];
+const debitMode=()=>S.settings.cardDebit!==false;
+const sgn=i=>i.kind==='in'?i.amount:-i.amount;
+function lastCk(){let b=null;for(const c of S.checkins)if(!b||c.date>b.date||(c.date===b.date&&c.at>b.at))b=c;return b}
+// dia em que o dinheiro sai/entra da conta: no mês atual, pendências atrasadas e pagamentos adiantados contam hoje
+function cashDay(i,mo){const T=today();let d=i.date;if(mo===curYM()){if(i.paid){if(d>T)d=T}else if(d<T)d=T}return d}
+// dia em que uma compra no cartão "acontece" (para contar o cartão como débito)
+function effDay(i){
+ const c=i.pay&&card(i.pay);if(!c)return null;
+ if(i.src==='fixed')return i.occ+'-'+pad(clampDay(i.occ,i.ref.day));
+ if(i.src==='tx'){const t=i.ref;
+  if(i.idx===0&&!t.from)return t.date;
+  if(!t.bill){const m=ymAdd(t.date.slice(0,7),i.idx);return m+'-'+pad(clampDay(m,+t.date.slice(8,10)))}
+ }
+ const B=i.date.slice(0,7),cm=c.due<=c.close?ymAdd(B,-1):B; // parcela importada: véspera do fechamento
+ return cm+'-'+pad(clampDay(cm,Math.max(1,c.close-1)));
+}
+// gasto do dia a dia (compra nova, não fixa) feito nesse dia
+const isSpend=(s,date)=>!s.neutral&&s.i.kind==='out'&&s.i.src==='tx'&&s.i.idx===0&&!s.i.ref.adj&&(s.spend||(!card(s.i.pay)&&s.i.ref.date===date));
+function ledger(ym){
+ const mode=debitMode()?'livre':'banco',mk='L|'+ym+'|'+mode;if(memo.has(mk))return memo.get(mk);
+ const T=today(),D=dim(ym);
+ const cks=S.checkins.filter(c=>c.date.slice(0,7)===ym).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at).map(c=>({c,set:new Set(c.seen||[])}));
+ // posição de cada item no extrato; o que não estava pago na conferência entra depois dela
+ const pos=itemsFor(ym).map(i=>{let d=cashDay(i,ym),post=-1;cks.forEach((x,k)=>{if(d<=x.c.date&&!x.set.has(i.key)){d=x.c.date;post=k}});return{i,d,post}});
+ // compras no cartão já feitas e ainda não pagas = dinheiro que precisa ficar separado
+ const cardIt=[];
+ if(mode==='livre')for(let k=0;k<=2;k++){const m=ymAdd(ym,k);for(const i of itemsFor(m)){const e=effDay(i);if(!e)continue;const cd=cashDay(i,m);if(e<cd)cardIt.push({i,e,cd})}}
+ const reserveAt=d=>r2(cardIt.reduce((s,x)=>x.e<=d&&d<x.cd?s-sgn(x.i):s,0));
+ let bank=balanceAt(ymAdd(ym,-1));
+ if(bank==null&&S.settings.balanceMonth===ym)bank=+S.settings.balance||0;
+ const start=bank,pm=ymAdd(ym,-1);
+ let prev=bank==null?null:r2(bank-reserveAt(pm+'-'+pad(dim(pm))));
+ const days=[];
+ for(let n=1;n<=D;n++){
+  const date=ym+'-'+pad(n),here=pos.filter(p=>p.d===date),ck=[];
+  const dayK=cks.map((x,k)=>k).filter(k=>cks[k].c.date===date);
+  for(const p of here)if(!dayK.includes(p.post)&&bank!=null)bank+=sgn(p.i);
+  for(const k of dayK){const x=cks[k].c;ck.push({value:x.value,diff:bank==null?null:r2(x.value-bank)});bank=+x.value;for(const p of here)if(p.post===k)bank+=sgn(p.i)}
+  if(bank!=null)bank=r2(bank);
+  let show;
+  if(mode==='livre'){show=here.map(p=>{const e=effDay(p.i);return e&&e<p.d?{i:p.i,neutral:true}:{i:p.i}});for(const x of cardIt)if(x.e===date)show.push({i:x.i,spend:true})}
+  else show=here.map(p=>({i:p.i}));
+  let inn=0,out=0;for(const s of show){if(s.neutral)continue;if(s.i.kind==='in')inn+=s.i.amount;else out+=s.i.amount}
+  const res=mode==='livre'?reserveAt(date):0,bal=bank==null?null:r2(bank-res);
+  days.push({date,n,dow:new Date(date+'T12:00').getDay(),show,inn:r2(inn),out:r2(out),bank,res,bal,diario:bal!=null&&prev!=null?r2(bal-prev):null,ck,past:date<T,today:date===T});
+  prev=bal;
+ }
+ const r={mode,days,start};memo.set(mk,r);return r;
+}
+// limite de hoje: quanto dá para gastar por dia sem o saldo ficar abaixo do colchão até o fim do mês
+function todayInfo(){
+ const T=today(),L=ledger(curYM()),floor=+S.settings.floor||0;
+ const di=L.days.findIndex(d=>d.date===T),d0=L.days[di];
+ if(!d0||d0.bal==null)return{ok:false,L};
+ let g=0,spent=0;
+ L.days.slice(0,di+1).forEach(x=>x.show.forEach(s=>{if(isSpend(s,x.date)){spent+=s.i.amount;if(x.date===T)g+=s.i.amount}}));
+ let lim=Infinity,worst=null,aperto=null,bankLow=Infinity;
+ for(let k=di;k<L.days.length;k++){const x=L.days[k],v=x.bal+g;lim=Math.min(lim,(v-floor)/(k-di+1));if(!worst||v<worst.v)worst={v,date:x.date};if(!aperto&&x.bal<floor)aperto=x.date;bankLow=Math.min(bankLow,x.bank)}
+ return{ok:true,L,d0,g:r2(g),lim:r2(lim),rest:r2(lim-g),worst,aperto,bankLow:r2(bankLow),daysLeft:L.days.length-di,avg:r2(spent/(di+1)),floor,mode:L.mode};
 }
 function upd(){memo.clear();render();save()}
 
@@ -617,7 +730,7 @@ const restorer=snap=>()=>{S=norm(JSON.parse(snap))};
 function render(){
  $('#date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===ui.tab));
- const fn={home:rHome,tx:rTx,fixed:rFixed,fc:rForecast,goals:rGoals,set:rSettings}[ui.tab]||rHome;
+ const fn={home:rHome,day:rDay,tx:rTx,fixed:rFixed,fc:rForecast,goals:rGoals,set:rSettings}[ui.tab]||rHome;
  $('#out').innerHTML=fn();
  if(ui.tab==='fc')wireCharts();
 }
@@ -640,6 +753,7 @@ function itemRow(i,o={}){
  if(i.inst)pills.push(`<span class="pill acc">${i.inst}</span>`);
  if(c)pills.push(`<span class="pill">💳 ${esc(c.name)}</span>`);
  if(i.src!=='goal'&&!o.noCat)pills.push(`<span class="pill">${esc(cat(i.cat).name)}</span>`);
+ if(o.extra)pills.push(o.extra);
  if(o.status!==false&&!c)pills.push(statusPill(i));
  return `<div class="it ${i.paid?'paid':''}" data-a="open" data-k="${esc(i.key)}">
   <div class="av" style="--c:${itemColor(i)}">${esc(itemEmoji(i))}</div>
@@ -666,7 +780,7 @@ function cardBillRow(cid,total,ym){
 /* --- Resumo --- */
 function rHome(){
  const ym=ui.ym,s=summary(ym),cur=curYM(),isCur=ym===cur;
- const bal=balanceAt(ym);
+ const bal=balanceAt(ym),ti=isCur?todayInfo():null;
  const daysLeft=isCur?dim(ym)-new Date().getDate()+1:dim(ym);
  const perDay=s.left>0&&ym>=cur?s.left/daysLeft:0;
  const neg=s.left<0;
@@ -682,7 +796,7 @@ function rHome(){
   <div class="sub">${money(s.inc)} de entradas − ${money(s.out)} de saídas${s.reserve?` − ${money(s.reserve)} reservados p/ gastos do dia a dia`:''}</div>
   <div class="meter" title="Quanto da renda já está comprometido"><i style="width:${committed}%"></i><i style="width:${resPct}%"></i></div>
   <div class="leg"><span>${Math.round(committed)}% comprometido</span>${s.reserve?`<span class="l2">${Math.round(resPct)}% reserva variáveis</span>`:''}<span class="l3">${Math.max(0,Math.round(100-committed-resPct))}% livre</span></div>
-  ${perDay&&isCur?`<div class="sub" style="margin-top:12px">💡 Dá para gastar até <b>${money(perDay)}</b> por dia nos ${daysLeft} dias que faltam.</div>`:''}
+  ${ti&&ti.ok?`<div class="sub" style="margin-top:12px">💡 ${ti.lim>0?`Hoje dá para gastar até <b>${money(ti.lim)}</b>${ti.g?` (já foram ${money(ti.g)})`:''}`:'<b>Sem margem para gastos hoje</b>'} · <button class="linkb" data-a="tab" data-t="day">ver o dia a dia →</button></div>`:perDay&&isCur?`<div class="sub" style="margin-top:12px">💡 Dá para gastar até <b>${money(perDay)}</b> por dia nos ${daysLeft} dias que faltam · <button class="linkb" data-a="checkin">conferir saldo</button></div>`:''}
  </section>
  <div class="tiles">
   <div class="tile"><span>A receber</span><b class="pos">${money(s.inc-s.incDone)}</b><small>${money(s.incDone)} recebido</small></div>
@@ -755,6 +869,96 @@ function insightsPanel(s){
  return `<section class="panel"><h3>Insights</h3><div class="insights">${ins.map(([e,t])=>`<div class="ins"><span class="e">${e}</span><span>${t}</span></div>`).join('')}</div></section>`;
 }
 
+/* --- Diário (método do dia a dia) --- */
+function rDay(){
+ const ym=ui.ym,isCur=ym===curYM(),L=ledger(ym),ck=lastCk();
+ const ti=isCur?todayInfo():null,plan=cardPlanPanel();
+ let h=`<div class="bar">${monthNav()}<span class="grow"></span><button class="btn ghost sm" data-a="checkin">🏦 Conferir saldo</button><button class="btn sm hide-sm" data-a="newtx" data-k="out">+ Gasto</button></div>`;
+ h+=`<div class="grid g2" style="margin-bottom:16px"><div class="grid" style="align-content:start">${isCur?thermo(ti):monthHero(L,ym)}${isCur&&ti.ok?dayTiles(ti,ck):''}</div><div class="grid" style="align-content:start">${plan||methodPanel()}</div></div>`;
+ h+=dayTable(L,ym);
+ if(plan)h+=`<div style="margin-top:16px">${methodPanel()}</div>`;
+ return h;
+}
+function thermo(ti){
+ if(!ti.ok)return `<section class="hero"><div class="lbl">📅 Seu dia a dia</div><div class="big" style="font-size:clamp(26px,5vw,34px)">Comece conferindo seu saldo</div><div class="sub">Abra o app do banco e digite quanto tem na conta hoje. A partir daí, o app calcula quanto você pode gastar por dia sem faltar dinheiro até o fim do mês.</div><div style="margin-top:14px"><button class="btn wbtn" data-a="checkin">🏦 Conferir saldo agora</button></div></section>`;
+ const {lim,g,rest,worst,daysLeft,floor,mode}=ti;
+ const wd=d=>DN[new Date(d+'T12:00').getDay()];
+ if(lim<=0){const falta=r2(floor-(worst.v-g)); // já inclui o que foi gasto hoje
+  const cardOnly=mode==='livre'&&ti.bankLow>=floor;
+  return `<section class="hero bad"><div class="lbl">⚠️ Sem margem para gastos hoje</div><div class="big">${money(falta)}</div><div class="sub">${cardOnly?`A conta não fica no vermelho, mas ${money(falta)} do que já foi para o cartão não cabem no dinheiro deste mês: vão sair do próximo salário. É assim que a fatura vira bola de neve.`:`é o que falta para o saldo${mode==='livre'?' livre':''} não ficar ${floor?'abaixo do colchão':'negativo'} até ${fmtD(worst.date)} (${wd(worst.date)}).`}${g?` Hoje já foram ${money(g)}.`:''}</div><div class="sub" style="margin-top:10px">Até entrar dinheiro: só o essencial, no débito, e nada novo no cartão.${S.cards.length?' Veja o plano para as faturas.':''}</div></section>`}
+ const p=Math.min(100,g/lim*100),st=g>lim?'bad':g>=lim*.8?'warn':'';
+ return `<section class="hero ${st}"><div class="lbl">📅 Hoje você pode gastar</div><div class="big">${money(lim)}</div>
+ <div class="sub">${g?`Já gastou ${money(g)} · ${rest>=0?'resta '+money(rest):'<b>passou '+money(-rest)+'</b> — amanhã o limite se ajusta'}`:'Nenhum gasto do dia a dia anotado hoje.'}</div>
+ <div class="meter"><i style="width:${p}%"></i></div>
+ <div class="sub">São ${money(r2(lim*daysLeft),{round:1})} para o dia a dia até o fim do mês (${daysLeft} dia${daysLeft>1?'s':''}), sem deixar o saldo ${floor?'abaixo de '+money(floor,{round:1}):'negativo'}.</div></section>`;
+}
+function dayTiles(ti,ck){
+ const d=ti.d0,T=today(),floor=ti.floor,last=ti.L.days[ti.L.days.length-1];
+ const ckTxt=ck?(ck.date===T?'conferido hoje ✓':'conferido em '+fmtD(ck.date)):'estimado · confira';
+ const t2=ti.mode==='livre'?`<div class="tile"><span>Já no cartão</span><b>${money(d.res)}</b><small>separe para as faturas</small></div>`:`<div class="tile"><span>Fim do mês</span><b class="${last.bal<0?'neg':''}">${money(last.bal)}</b><small>saldo previsto</small></div>`;
+ return `<div class="tiles"><div class="tile"><span>No banco hoje</span><b class="${d.bank<0?'neg':''}">${money(d.bank)}</b><small>${ckTxt}</small></div>${t2}
+ <div class="tile"><span>Dia do aperto</span><b class="${ti.aperto?'neg':''}">${ti.aperto?fmtD(ti.aperto):'nenhum 🎉'}</b><small>${ti.aperto?'saldo '+(floor?'abaixo do colchão':'fica negativo'):'até o fim do mês'}</small></div>
+ <div class="tile"><span>Ritmo do mês</span><b>${money(ti.avg)}</b><small>gasto médio por dia</small></div></div>`;
+}
+function monthHero(L,ym){
+ const last=L.days[L.days.length-1],vals=L.days.filter(d=>d.bal!=null);
+ if(!vals.length)return `<section class="hero"><div class="lbl">📅 ${ymLong(ym)}</div><div class="big" style="font-size:clamp(26px,5vw,34px)">Sem saldo de partida</div><div class="sub">Confira seu saldo (ou defina o saldo inicial em Ajustes) para ver o saldo de cada dia.</div></section>`;
+ const low=vals.reduce((a,d)=>d.bal<a.bal?d:a),past=ym<curYM(),firstNeg=vals.find(d=>d.bal<0);
+ return `<section class="hero ${firstNeg?'bad':''}"><div class="lbl">${past?'Como terminou':'Previsão para'} ${ymLong(ym)}</div><div class="big">${money(last.bal)}</div><div class="sub">saldo ${L.mode==='livre'?'livre ':''}no fim do mês · ${firstNeg?`fica negativo a partir de ${fmtD(firstNeg.date)} (menor: ${money(low.bal)})`:`menor saldo: ${money(low.bal)} em ${fmtD(low.date)}`}</div>${past?'':'<div class="sub" style="margin-top:8px">Ainda sem os gastos do dia a dia: quando o mês chegar, o limite diário cuida deles.</div>'}</section>`;
+}
+function cardPlanPanel(){
+ if(!S.cards.length)return '';
+ const cur=curYM(),T=today(),floor=+S.settings.floor||0,rows=[];
+ for(const m of [cur,ymAdd(cur,1)]){
+  const s=summary(m);
+  for(const [cid,tot] of Object.entries(s.cards)){
+   if(S.cardPaid[cid+'|'+m]||tot<=0)continue;
+   const c=card(cid),due=m+'-'+pad(Math.min(c.due,dim(m))),pay=due<T?T:due;
+   const day=ledger(m).days.find(d=>d.date===pay);
+   rows.push({c,m,tot,due,after:day&&day.bank!=null?day.bank:null});
+  }
+ }
+ if(!rows.length)return '';
+ rows.sort((a,b)=>a.due<b.due?-1:1);
+ const short=rows.find(r=>r.after!=null&&r.after<floor);
+ let h=`<section class="panel"><h3>Faturas × dinheiro na conta <small>no dia do vencimento</small></h3><div class="list">`+rows.map(r=>`<div class="it" data-a="cardview" data-c="${esc(r.c.id)}"><div class="av" style="--c:${r.c.color||'#6f52e0'}">💳</div><div class="tt"><div class="nm">${esc(r.c.name)} · vence ${fmtD(r.due)}</div><div class="meta">${r.after==null?'<span class="pill">confira o saldo para calcular</span>':r.after<floor?`<span class="pill late">faltam ${money(r2(floor-r.after))}</span>`:`<span class="pill okp">dá para pagar · sobram ${money(r.after)}</span>`}</div></div><div class="amt">${money(r.tot)}</div></div>`).join('')+'</div>';
+ if(short){const gap=r2(floor-short.after);
+  h+=`<div class="ins warnbox" style="margin-top:10px"><span class="e">🧯</span><span>Para pagar a fatura de ${fmtD(short.due)} vão faltar <b>${money(gap)}</b>. Cobrir com o limite (Pix no crédito, saque) custa por volta de <b>8% ao mês</b> (uns ${money(r2(gap*.08))}) e o valor volta na próxima fatura, que fica ainda maior. Compare antes o CET do parcelamento da fatura ou de um empréstimo mais barato.</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-a="debtsim" data-amt="${gap}" data-ym="${short.due.slice(0,7)}">Simular parcelar ${plain(gap)}</button><button class="btn ghost sm" data-a="tab" data-t="fc">Ver previsão</button></div>`}
+ else if(debitMode())h+=`<div class="hint" style="margin-top:10px">Com o cartão contando como débito, o dinheiro das faturas já fica separado no seu limite diário.</div>`;
+ return h+'</section>';
+}
+function methodPanel(){
+ const st=S.settings;
+ return `<section class="panel"><h3>Como funciona <small>método do dia a dia</small></h3><div class="insights">
+ <div class="ins"><span class="e">🏦</span><span><b>Confira o saldo</b> do banco, de preferência todo dia. Se não bater, a diferença é o que ficou sem anotar, e o app passa a partir do valor real.</span></div>
+ <div class="ins"><span class="e">💡</span><span><b>Limite de hoje</b>: quanto dá para gastar por dia sem o saldo ficar ${+st.floor?'abaixo do colchão':'negativo'} até o fim do mês. Gastou menos, amanhã sobe. Gastou mais, amanhã desce.</span></div>
+ <div class="ins"><span class="e">💳</span><span><b>Cartão como débito</b>: cada compra no cartão já sai do seu saldo livre no dia da compra. Assim a fatura nunca chega maior do que o dinheiro que você tem.</span></div></div>
+ <div class="row2" style="margin-top:12px"><label class="fld"><span>Colchão de segurança</span><input type="text" id="sFloor" inputmode="decimal" placeholder="R$ 0" value="${toInput(st.floor)}"></label><label class="fld"><span>Compras no cartão contam…</span><select id="sDebit"><option value="1" ${debitMode()?'selected':''}>no dia da compra</option><option value="0" ${debitMode()?'':'selected'}>só no vencimento</option></select></label></div></section>`;
+}
+function dayTable(L,ym){
+ const floor=+S.settings.floor||0,livre=L.mode==='livre',z='<span class="z">—</span>';
+ const rows=L.days.filter(d=>!ui.dayCompact||d.show.length||d.today||d.ck.length);
+ let h=`<section class="panel"><h3><span>${esc(ymLong(ym))} dia a dia</span><span class="dtools"><button class="btn ghost sm" data-a="compact">${ui.dayCompact?'Todos os dias':'Só dias com movimento'}</button><span class="seg"><button data-a="basis" data-v="livre" class="${livre?'on':''}" title="Desconta as compras no cartão no dia da compra">Saldo livre</button><button data-a="basis" data-v="banco" class="${livre?'':'on'}" title="Saldo da conta: o cartão só sai no vencimento">Banco</button></span></span></h3>`;
+ if(!L.days.some(d=>d.bal!=null))h+=`<div class="note" style="margin-bottom:10px">Para ver o saldo de cada dia, <button class="linkb" data-a="checkin">confira seu saldo</button> ou defina o saldo inicial em Ajustes.</div>`;
+ h+=`<div class="tablewrap"><table class="dt"><thead><tr><th>Dia</th><th class="hide-sm">Entradas</th><th class="hide-sm">Saídas</th><th>Do dia</th><th>Saldo${livre?' livre':''}</th></tr></thead><tbody>`;
+ for(const d of rows){
+  const cls=['drow',d.past?'past':'',d.today?'today':'',d.bal!=null&&d.bal<0?'neg':d.bal!=null&&d.bal<floor?'low':'',!d.show.length&&!d.ck.length?'empty':'',ui.dayOpen===d.date?'open':''].join(' ');
+  const tags=(d.today?'<span class="pill acc">hoje</span>':'')+d.ck.map(c=>`<span class="pill okp">✓ conferido${c.diff!=null&&Math.abs(c.diff)>=1?' '+money(c.diff,{sign:1}):''}</span>`).join('');
+  h+=`<tr class="${cls}" data-a="dayopen" data-d="${d.date}"><td><div class="dn"><b>${d.n}</b><span>${DSH[d.dow]}</span>${tags}</div></td><td class="hide-sm pos">${d.inn?money(d.inn):z}</td><td class="hide-sm neg">${d.out?money(d.out):z}</td><td class="${d.diario>0?'pos':d.diario<0?'neg':''}">${d.diario?money(d.diario,{sign:1}):z}</td><td class="bal">${d.bal==null?z:money(d.bal)}</td></tr>`;
+  if(ui.dayOpen===d.date)h+=`<tr class="ddet"><td colspan="5">${dayDetail(d,L)}</td></tr>`;
+ }
+ return h+`</tbody></table></div><div class="hint" style="margin-top:10px">Toque num dia para ver e lançar. <span class="neg">Vermelho</span> = saldo negativo${floor?' · <span style="color:var(--warn)">amarelo</span> = abaixo do colchão':''}. ${livre?'Compras no cartão entram no dia da compra; no vencimento, a fatura é paga com o dinheiro já separado.':'O cartão só aparece no dia do vencimento da fatura.'}</div></section>`;
+}
+function dayDetail(d,L){
+ const groups={},rest=[];
+ for(const s of d.show){const c=!s.spend&&s.i.pay&&card(s.i.pay);if(c)(groups[c.id]=groups[c.id]||[]).push(s);else rest.push(s)}
+ const rowsH=rest.map(s=>itemRow(s.i,{extra:s.spend?`<span class="pill acc">fatura de ${ymShort(s.i.date.slice(0,7))}</span>`:''}))
+  .concat(Object.entries(groups).map(([cid,arr])=>cardBillRow(cid,r2(arr.reduce((a,s)=>a-sgn(s.i),0)),d.date.slice(0,7))+(L.mode==='livre'?'<div class="hint" style="padding:0 6px 6px 56px">paga com o dinheiro já separado no dia de cada compra</div>':'')));
+ const cks=d.ck.map(c=>`<div class="note" style="margin-bottom:8px">🏦 Saldo conferido: <b>${money(c.value)}</b>${c.diff!=null&&Math.abs(c.diff)>=1?` · diferença de ${money(c.diff,{sign:1})} em relação ao que estava anotado`:c.diff!=null?' · bateu certinho ✨':''}</div>`).join('');
+ return cks+(rowsH.length?`<div class="list">${rowsH.join('')}</div>`:'<div class="hint" style="padding:4px 6px">Nada neste dia.</div>')+`<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="newday" data-d="${d.date}" data-k="out">+ Gasto neste dia</button><button class="btn ghost sm" data-a="newday" data-d="${d.date}" data-k="in">+ Entrada neste dia</button></div>`;
+}
+
 /* --- Lançamentos --- */
 function rTx(){
  const ym=ui.ym;let items=itemsFor(ym);
@@ -803,9 +1007,16 @@ function rFixed(){
 }
 
 /* --- Previsão --- */
+function simEach(sm){const n=Math.max(1,sm.n),r=(+sm.rate||0)/100;return r2(r>0?(n===1?sm.amount*(1+r):sm.amount*r/(1-Math.pow(1+r,-n))):sm.amount/n)}
 function simItems(){
- const sm=ui.sim;if(!sm||!(sm.amount>0))return null;
- return ym=>{const i=ymDiff(sm.start,ym);if(i<0||i>=sm.n)return [];const each=r2(sm.amount/sm.n);return [{key:'sim',src:'tx',kind:sm.kind,name:'Simulação',amount:each,cat:'outros',date:ym+'-01',inst:sm.n>1?(i+1)+'/'+sm.n:'',pay:''}]};
+ const sm=ui.sim;if(!sm||!(sm.amount>0))return null;const each=simEach(sm);
+ return ym=>{const out=[];
+  if(sm.kind==='loan'){ // pega o dinheiro agora e paga em parcelas a partir do mês seguinte
+   if(ym===sm.start)out.push({key:'sim:in',src:'tx',kind:'in',name:'Simulação: dinheiro emprestado',amount:sm.amount,cat:'extra',date:ym+'-01',pay:''});
+   const i=ymDiff(sm.start,ym)-1;if(i>=0&&i<sm.n)out.push({key:'sim:'+i,src:'tx',kind:'out',name:'Simulação: parcela',amount:each,cat:'outros',date:ym+'-01',inst:(i+1)+'/'+sm.n,pay:''});
+   return out}
+  const i=ymDiff(sm.start,ym);if(i<0||i>=sm.n)return out;
+  out.push({key:'sim',src:'tx',kind:sm.kind,name:'Simulação',amount:each,cat:'outros',date:ym+'-01',inst:sm.n>1?(i+1)+'/'+sm.n:'',pay:''});return out};
 }
 let fcData=null;
 function rForecast(){
@@ -832,13 +1043,14 @@ function rForecast(){
  </div>
  <section class="panel" style="margin-bottom:16px"><h3>🔮 E se…? <small>simule uma compra ou renda sem salvar</small></h3>
   <form class="sim" id="simF">
-   <div class="seg" id="simKind"><button type="button" data-k="out" class="${(ui.sim?.kind||'out')==='out'?'on':''}">Gasto</button><button type="button" data-k="in" class="${ui.sim?.kind==='in'?'on':''}">Renda</button></div>
+   <div class="seg" id="simKind"><button type="button" data-k="out" class="${(ui.sim?.kind||'out')==='out'?'on':''}">Gasto</button><button type="button" data-k="in" class="${ui.sim?.kind==='in'?'on':''}">Renda</button><button type="button" data-k="loan" class="${ui.sim?.kind==='loan'?'on':''}" title="Pegar dinheiro agora e pagar em parcelas (empréstimo, parcelar fatura)">Empréstimo</button></div>
    <label class="fld"><span>Valor total</span><input type="text" id="simAmt" inputmode="decimal" placeholder="R$ 3.000" value="${ui.sim?toInput(ui.sim.amount):''}"></label>
    <label class="fld"><span>Parcelas</span><input type="number" id="simN" min="1" max="72" value="${ui.sim?.n||1}"></label>
+   <label class="fld"><span>Juros % ao mês</span><input type="text" id="simRate" inputmode="decimal" placeholder="0" value="${ui.sim&&ui.sim.rate?toInput(ui.sim.rate):''}"></label>
    <label class="fld"><span>A partir de</span><input type="month" id="simStart" value="${ui.sim?.start||start}"></label>
    <button class="btn">Simular</button>${ui.sim?'<button type="button" class="btn ghost" data-a="simclear">Limpar</button><button type="button" class="btn ghost" data-a="simsave">Lançar de verdade</button>':''}
   </form>
-  ${ui.sim?`<div class="note" style="margin-top:10px">Simulando ${ui.sim.kind==='in'?'renda':'gasto'} de ${money(ui.sim.amount)}${ui.sim.n>1?` em ${ui.sim.n}x de ${money(r2(ui.sim.amount/ui.sim.n))}`:''} a partir de ${ymLong(ui.sim.start)}. Os gráficos e a tabela já consideram a simulação.</div>`:''}
+  ${ui.sim?(()=>{const sm=ui.sim,each=simEach(sm),tot=r2(each*sm.n),jur=r2(tot-sm.amount);return `<div class="note" style="margin-top:10px">${sm.kind==='loan'?`Simulando pegar ${money(sm.amount)} em ${ymLong(sm.start)} e pagar ${sm.n}x de ${money(each)} a partir de ${ymLong(ymAdd(sm.start,1))}`:`Simulando ${sm.kind==='in'?'renda':'gasto'} de ${money(sm.amount)}${sm.n>1?` em ${sm.n}x de ${money(each)}`:''} a partir de ${ymLong(sm.start)}`}${jur>0.004?` · total pago ${money(tot)}, sendo <b>${money(jur)} de juros</b>`:''}. Os gráficos e a tabela já consideram a simulação.</div>`})():''}
  </section>
  <section class="panel"><h3>Mês a mês <small>toque num mês para abrir</small></h3><div class="tablewrap"><table>
   <thead><tr><th>Mês</th><th>Entradas</th><th>Fixos</th><th>Parcelas</th><th>Variáveis</th><th class="hide-sm">Metas</th><th>Sobra</th><th>Saldo</th></tr></thead>
@@ -936,7 +1148,7 @@ function rSettings(){
  const cardRow=c=>`<div class="setrow" data-card="${c.id}"><input type="text" value="${esc(c.name)}" data-f="name" maxlength="30" aria-label="Nome do cartão"><label class="hint">fecha <input type="number" class="sm" min="1" max="31" value="${c.close}" data-f="close"></label><label class="hint">vence <input type="number" class="sm" min="1" max="31" value="${c.due}" data-f="due"></label><input type="text" class="num" inputmode="decimal" placeholder="limite" value="${toInput(c.limit)}" data-f="limit" aria-label="Limite"><input type="color" value="${esc(c.color||'#6f52e0')}" data-f="color" aria-label="Cor"><button class="ic" data-a="delcard" data-id="${c.id}" title="Excluir cartão" aria-label="Excluir">🗑</button></div>`;
  const budTot=S.cats.filter(c=>c.kind==='out').reduce((a,c)=>a+c.budget,0);
  return `<div class="grid g2"><div class="grid" style="align-content:start">
- <section class="panel"><h3>Saldo inicial</h3><p class="hint" style="margin-bottom:10px">Quanto você tinha em conta no começo de um mês. A partir dele, o app projeta o saldo dos meses seguintes.</p>
+ <section class="panel"><h3>Saldo inicial</h3><p class="hint" style="margin-bottom:10px">Quanto você tinha em conta no começo de um mês. A partir dele, o app projeta o saldo dos meses seguintes. Depois que você usa <b>Conferir saldo</b> no Diário, a última conferência passa a valer como ponto de partida.</p>
   <div class="row2"><label class="fld"><span>Saldo em conta</span><input type="text" id="sBal" inputmode="decimal" value="${toInput(st.balance)}" placeholder="R$ 0,00"></label><label class="fld"><span>No início de</span><input type="month" id="sBalM" value="${esc(st.balanceMonth)}"></label></div>
   <p class="hint" style="margin-top:10px">Use valores negativos digitando “-” antes (ex.: cheque especial).</p></section>
  <section class="panel"><h3>Cartões de crédito <span><button class="btn ghost sm" data-a="import">📄 Importar fatura</button> <button class="btn ghost sm" data-a="addcard">+ Cartão</button></span></h3><p class="hint" style="margin-bottom:8px">Compras feitas depois do fechamento vão para a fatura do mês seguinte. Parcelas caem uma em cada fatura.</p>${S.cards.length?S.cards.map(cardRow).join(''):'<div class="empty" style="padding:14px">Nenhum cartão cadastrado.</div>'}</section>
@@ -968,11 +1180,26 @@ $('#out').addEventListener('click',e=>{
  else if(a==='import')openImport();
  else if(a==='editfixed')openFixed(S.fixed.find(f=>f.id===el.dataset.id));
  else if(a==='newgoal')openGoal(null);
+ else if(a==='checkin')openCheckin();
+ else if(a==='dayopen'){ui.dayOpen=ui.dayOpen===el.dataset.d?null:el.dataset.d;render()}
+ else if(a==='compact'){ui.dayCompact=!ui.dayCompact;saveUI();render()}
+ else if(a==='basis'){S.settings.cardDebit=el.dataset.v==='livre';upd()}
+ else if(a==='newday')openTx(null,{kind:el.dataset.k,date:el.dataset.d});
+ else if(a==='debtsim'){ui.sim={kind:'loan',amount:+el.dataset.amt,n:6,start:el.dataset.ym,rate:9};ui.tab='fc';saveUI();render();scrollTo(0,0);toast('Use a taxa (CET) que o seu banco oferecer')}
  else if(a==='editgoal')openGoal(S.goals.find(g=>g.id===el.dataset.id));
  else if(a==='goalmonth'){const g=S.goals.find(x=>x.id===el.dataset.id),ym=curYM(),amt=goalPlanned(g,ym);g.done[ym]=amt;g.saved=r2(g.saved+amt);upd();toast('Boa! '+plain(amt)+' guardados 💜')}
  else if(a==='goaladd'||a==='goalsub'){const g=S.goals.find(x=>x.id===el.dataset.id);const v=parseMoney(prompt(a==='goaladd'?'Quanto você vai depositar?':'Quanto vai retirar?'));if(!(v>0))return;const snap=snapshot();g.saved=r2(Math.max(0,g.saved+(a==='goaladd'?v:-v)));upd();toast((a==='goaladd'?'Depósito de ':'Retirada de ')+plain(v),restorer(snap))}
  else if(a==='simclear'){ui.sim=null;render()}
- else if(a==='simsave'){const sm=ui.sim;ui.sim=null;openTx(null,{kind:sm.kind,amount:sm.amount,n:sm.n,date:sm.start+'-'+pad(Math.min(new Date().getDate(),dim(sm.start)))})}
+ else if(a==='simsave'){const sm=ui.sim,each=simEach(sm),total=r2(each*sm.n),d=sm.start+'-'+pad(Math.min(new Date().getDate(),dim(sm.start)));
+  if(sm.kind==='loan'){
+   if(!confirm(`Lançar de verdade? Entram ${plain(sm.amount)} em ${ymLong(sm.start)} e ${sm.n} parcela(s) de ${plain(each)} a partir de ${ymLong(ymAdd(sm.start,1))}.`))return;
+   const snap=snapshot();ui.sim=null;
+   if(!S.cats.some(c=>c.id==='dividas'))S.cats.push({id:'dividas',name:'Dívidas e juros',emoji:'🧯',color:'#e0605e',kind:'out',budget:0});
+   const inCat=S.cats.some(c=>c.id==='extra')?'extra':S.cats.find(c=>c.kind==='in').id,nm=ymAdd(sm.start,1);
+   S.tx.push({id:uid(),kind:'in',desc:'Empréstimo / parcelamento',amount:sm.amount,cat:inCat,date:d,pay:'',n:1,paid:false,paidN:{}});
+   S.tx.push({id:uid(),kind:'out',desc:'Parcela do empréstimo',amount:total,cat:'dividas',date:nm+'-'+pad(Math.min(+d.slice(8,10),dim(nm))),pay:'',n:sm.n,paid:false,paidN:{}});
+   upd();toast('Empréstimo lançado',restorer(snap));return}
+  ui.sim=null;openTx(null,{kind:sm.kind,amount:total,n:sm.n,date:d})}
  else if(a==='addcard'){S.cards.push({id:uid(),name:'Novo cartão',close:3,due:10,limit:0,color:CAT_COLORS[S.cards.length%CAT_COLORS.length]});upd()}
  else if(a==='delcard'){const c=card(el.dataset.id);const used=S.tx.some(t=>t.pay===c.id)||S.fixed.some(f=>f.pay===c.id);if(!confirm(`Excluir o cartão ${c.name}?`+(used?' Os lançamentos dele passam a contar como pagos na conta.':'')))return;const snap=snapshot();S.cards=S.cards.filter(x=>x!==c);S.tx.forEach(t=>{if(t.pay===c.id)t.pay=''});S.fixed.forEach(f=>{if(f.pay===c.id)f.pay=''});upd();toast('Cartão excluído',restorer(snap))}
  else if(a==='addcat'){S.cats.push({id:uid(),name:'Nova categoria',emoji:el.dataset.k==='in'?'💰':'🏷️',color:CAT_COLORS[S.cats.length%CAT_COLORS.length],kind:el.dataset.k,budget:0});upd()}
@@ -986,6 +1213,8 @@ $('#out').addEventListener('input',e=>{
 $('#out').addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='varMode'){S.settings.varMode=t.value;upd()}
+ else if(t.id==='sFloor'){const v=parseMoney(t.value);S.settings.floor=Number.isFinite(v)?v:0;upd();toast('Colchão atualizado')}
+ else if(t.id==='sDebit'){S.settings.cardDebit=t.value==='1';upd()}
  else if(t.id==='sBal'){const neg=/^\s*-/.test(t.value);const v=parseMoney(t.value);S.settings.balance=Number.isFinite(v)?(neg?-v:v):0;upd();toast('Saldo inicial atualizado')}
  else if(t.id==='sBalM'){if(t.value){S.settings.balanceMonth=t.value;upd()}}
  else if(t.id==='imp'){const f=t.files[0];if(!f)return;f.text().then(txt=>{try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Substituir todos os dados atuais pelo backup?'))return;const snap=snapshot();S=norm(d);upd();toast('Backup importado',restorer(snap))}catch(err){toast('Arquivo de backup inválido')}})}
@@ -995,11 +1224,11 @@ $('#out').addEventListener('change',e=>{
 $('#out').addEventListener('submit',e=>{
  if(e.target.id!=='simF')return;e.preventDefault();
  const amount=parseMoney($('#simAmt').value);if(!(amount>0))return toast('Digite um valor para simular');
- ui.sim={kind:$('#simKind .on')?.dataset.k||'out',amount,n:Math.max(1,Math.min(72,+$('#simN').value||1)),start:$('#simStart').value||curYM()};render();
+ ui.sim={kind:$('#simKind .on')?.dataset.k||'out',amount,n:Math.max(1,Math.min(72,+$('#simN').value||1)),start:$('#simStart').value||curYM(),rate:Math.min(30,parseMoney($('#simRate').value)||0)};render();
 });
 document.addEventListener('click',e=>{const b=e.target.closest('#simKind button');if(b){$$('#simKind button').forEach(x=>x.classList.toggle('on',x===b))}});
 function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function findItem(key){for(const m of [ui.ym])for(const i of itemsFor(m))if(i.key===key)return i;return null}
+function findItem(key){for(const m of [ui.ym,ymAdd(ui.ym,1),ymAdd(ui.ym,2),ymAdd(ui.ym,-1)])for(const i of itemsFor(m))if(i.key===key)return i;return null}
 function togglePaid(key){
  const i=findItem(key);if(!i)return;
  if(i.src==='fixed'){if(i.ref.done[i.occ])delete i.ref.done[i.occ];else i.ref.done[i.occ]=1}
@@ -1151,6 +1380,58 @@ $('#fGoal').addEventListener('submit',e=>{
  if(!editGoal)S.goals.push(g);$('#dGoal').close();upd();toast(editGoal?'Meta atualizada':'Meta criada 🎯',restorer(snap));
 });
 $('#gDel').onclick=()=>{if(!editGoal||!confirm('Excluir esta meta?'))return;const snap=snapshot();S.goals=S.goals.filter(g=>g!==editGoal);$('#dGoal').close();upd();toast('Meta excluída',restorer(snap))};
+
+/* conferir saldo (check-in) */
+let ckPend=[],ckSign=0;
+function setPaid(i,on){
+ if(i.src==='fixed'){if(on)i.ref.done[i.occ]=1;else delete i.ref.done[i.occ]}
+ else if(i.src==='tx'){if(i.ref.n>1){if(on)i.ref.paidN[i.idx]=1;else delete i.ref.paidN[i.idx]}else i.ref.paid=on}
+}
+function openCheckin(){
+ const T=today(),cur=curYM();memo.clear();
+ ckPend=itemsFor(cur).filter(i=>!i.paid&&i.date<=T&&i.src!=='goal'&&!(i.pay&&card(i.pay)));
+ for(const [cid,t] of Object.entries(summary(cur).cards)){const c=card(cid);if(!S.cardPaid[cid+'|'+cur]&&cur+'-'+pad(Math.min(c.due,dim(cur)))<=T&&t>0)ckPend.push({key:'bill:'+cid,cid,kind:'out',name:'Fatura '+c.name,amount:t,date:cur+'-'+pad(Math.min(c.due,dim(cur)))})}
+ $('#ckVal').value='';$('#ckNeg').checked=false;ckSign=0;
+ $('#ckPend').innerHTML=ckPend.length?`<div class="fld"><span>Isto já saiu (ou entrou) da conta? Desmarque o que ainda não aconteceu.</span><div class="ckp">${ckPend.map((i,k)=>`<label class="chk"><input type="checkbox" data-pk="${k}" checked> <span class="grow">${esc(i.name)}${i.inst?' '+i.inst:''} <small class="hint">${fmtD(i.date||T)}</small></span><b class="${i.kind==='in'?'pos':'neg'}">${i.kind==='in'?'+':'−'}${plain(i.amount)}</b></label>`).join('')}</div></div>`:'';
+ ckUI();$('#dCk').showModal();setTimeout(()=>$('#ckVal').focus(),50);
+}
+function ckExpected(){ // saldo que o app espera na conta agora, pelo que está anotado
+ const d=ledger(curYM()).days.find(x=>x.date===today());if(!d||d.bank==null)return null;
+ let e=d.bank;
+ $$('#ckPend [data-pk]').forEach(x=>{if(!x.checked)e-=sgn(ckPend[+x.dataset.pk])});
+ return r2(e);
+}
+function ckValue(){const raw=$('#ckVal').value;let v=parseMoney(raw);if(!Number.isFinite(v))return NaN;if($('#ckNeg').checked||/^\s*-/.test(raw))v=-v;return v}
+function ckUI(){
+ const v=ckValue(),E=ckExpected(),note=$('#ckNote'),w=$('#ckDiffW');
+ w.hidden=true;
+ if(E==null){note.textContent='Primeira conferência: a partir dela o app acompanha seu saldo dia a dia e corrige a previsão.';return}
+ if(!Number.isFinite(v)){note.innerHTML=`Pelo que está anotado, o app espera <b>${plain(E)}</b> na conta.`;return}
+ const d=r2(v-E);
+ if(Math.abs(d)<1){note.innerHTML=`Bateu certinho com o que está anotado (${plain(E)}). ✨`;return}
+ note.innerHTML=`Pelo que está anotado, o app esperava <b>${plain(E)}</b>. ${d<0?`Tem <b>${plain(-d)} a menos</b>: provavelmente gastos que não foram anotados.`:`Tem <b>${plain(d)} a mais</b>: talvez uma entrada não anotada ou um gasto lançado em dobro.`}`;
+ const s=d<0?-1:1;if(s!==ckSign){$('#ckDiff').checked=s<0;ckSign=s}
+ w.hidden=false;$('#ckDiffL').textContent=d<0?`Lançar ${plain(-d)} como “gastos não anotados” (o histórico fica certo)`:`Lançar ${plain(d)} como “entrada não anotada”`;
+}
+['#ckVal','#ckNeg'].forEach(s=>$(s).addEventListener('input',ckUI));
+$('#ckNeg').addEventListener('change',ckUI);
+$('#ckPend').addEventListener('change',ckUI);
+$('#fCk').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=ckValue();if(!Number.isFinite(v)){toast('Digite o saldo da conta');$('#ckVal').focus();return}
+ const E=ckExpected(),T=today(),cur=curYM(),snap=snapshot();
+ $$('#ckPend [data-pk]').forEach(x=>{if(!x.checked)return;const i=ckPend[+x.dataset.pk];if(i.cid)S.cardPaid[i.cid+'|'+cur]=1;else setPaid(i,true)});
+ memo.clear();
+ const seen=itemsFor(cur).filter(i=>i.paid).map(i=>i.key);
+ if(E!=null&&!$('#ckDiffW').hidden&&$('#ckDiff').checked){
+  const d=r2(v-E),out=d<0,catOf=(id,k)=>S.cats.some(c=>c.id===id)?id:S.cats.find(c=>c.kind===k).id;
+  const t={id:uid(),kind:out?'out':'in',desc:out?'Gastos não anotados':'Entrada não anotada',amount:Math.abs(d),cat:catOf(out?'outros':'extra',out?'out':'in'),date:T,pay:'',n:1,paid:true,paidN:{},adj:1};
+  S.tx.push(t);seen.push('t:'+t.id+':0');
+ }
+ S.checkins.push({date:T,value:r2(v),at:Date.now(),seen});
+ S.checkins.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at);S.checkins=S.checkins.slice(-60);
+ $('#dCk').close();upd();toast('Saldo conferido ✓',restorer(snap));
+});
 
 /* ---------- importar fatura (PDF) ---------- */
 const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build';
@@ -1386,8 +1667,8 @@ document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||$('#app').style.display==='none')return;
  if(e.target.matches('input,textarea,select'))return;
  if(e.key==='n'||e.key==='N'){e.preventDefault();openTx(null)}
- else if(e.key==='ArrowLeft'&&(ui.tab==='home'||ui.tab==='tx')){ui.ym=ymAdd(ui.ym,-1);render()}
- else if(e.key==='ArrowRight'&&(ui.tab==='home'||ui.tab==='tx')){ui.ym=ymAdd(ui.ym,1);render()}
+ else if(e.key==='ArrowLeft'&&['home','tx','day'].includes(ui.tab)){ui.ym=ymAdd(ui.ym,-1);render()}
+ else if(e.key==='ArrowRight'&&['home','tx','day'].includes(ui.tab)){ui.ym=ymAdd(ui.ym,1);render()}
 });
 let lastDay=today();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();memo.clear();render()}});
