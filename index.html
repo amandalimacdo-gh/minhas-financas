@@ -117,7 +117,8 @@ h1 i{font-weight:500;color:var(--rose)}
 .mm:hover{outline:2px solid var(--rose2)}
 .mm>span{font-size:12.5px;color:var(--mut);text-transform:capitalize;display:block}
 .mm b{font:700 17px 'Fraunces',serif}
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:60px;height:60px;border-radius:20px;background:var(--rose);color:#fff;font-size:30px;box-shadow:0 14px 30px -10px var(--rose);display:grid;place-items:center}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;height:56px;padding:0 22px 0 18px;border-radius:20px;background:var(--rose);color:#fff;font-weight:600;font-size:16px;box-shadow:0 14px 30px -10px var(--rose);display:flex;align-items:center;gap:8px}
+.fab b{font-size:28px;font-weight:400;line-height:1}
 .fab:hover{filter:brightness(1.08)}
 input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{border:1px solid var(--line);background:var(--field);border-radius:12px;padding:9px 11px;min-height:40px;min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--lil);outline-offset:0;border-color:transparent}
@@ -219,7 +220,7 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
  .tabs{position:fixed;top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;width:auto;margin:0;justify-content:space-between;background:var(--card);box-shadow:0 14px 40px -12px rgba(40,20,90,.45);border-radius:20px;padding:5px}
  .tabs button{flex:1;padding:8px 4px;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:1px}
  .tabs button .tl{font-size:11px}
- .fab{bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));width:56px;height:56px}
+ .fab{bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));height:52px;padding:0 18px 0 14px}
  #toast{bottom:max(150px,calc(env(safe-area-inset-bottom) + 140px))}
  .panel{padding:14px}
  .mnav{flex:1;justify-content:space-between}.mnav b{min-width:0;font-size:17px}
@@ -270,11 +271,15 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
 <footer>Seus dados ficam salvos na nuvem e neste aparelho · atalho <span class="kbd">N</span> para novo lançamento</footer>
 </div>
 
-<button class="fab" id="fab" title="Novo lançamento (N)" aria-label="Novo lançamento" style="display:none">+</button>
+<button class="fab" id="fab" title="Adicionar entrada ou gasto (N)" aria-label="Adicionar entrada ou gasto" style="display:none"><b>+</b><span>Adicionar</span></button>
 
 <dialog id="dTx"><form class="dlg" id="fTx" method="dialog" autocomplete="off">
  <h2><span id="txTitle">Novo lançamento</span><button type="button" data-close aria-label="Fechar">×</button></h2>
- <div class="seg kindseg" id="txKind"><button type="button" data-k="out">↓ Saída</button><button type="button" data-k="in">↑ Entrada</button></div>
+ <div class="seg kindseg" id="txKind"><button type="button" data-k="out">↓ Gasto</button><button type="button" data-k="in">↑ Entrada</button></div>
+ <div class="fld" id="txRepW"><span>É um lançamento…</span>
+  <div class="seg repseg" id="txRep"><button type="button" data-r="once">⚡ Eventual</button><button type="button" data-r="fixed">🔁 Fixo</button><button type="button" data-r="inst">🧾 Parcelado</button></div>
+  <small class="hint" id="txRepHint"></small>
+ </div>
  <label class="fld"><span>Valor</span><input type="text" id="txAmt" class="money" inputmode="decimal" placeholder="R$ 0,00" required></label>
  <label class="fld"><span>Descrição</span><input type="text" id="txDesc" list="descList" placeholder="Ex.: Mercado, Salário, Netflix…" required maxlength="80"></label>
  <datalist id="descList"></datalist>
@@ -283,9 +288,6 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
   <label class="fld"><span id="txDateL">Data</span><input type="date" id="txDate" required></label>
  </div>
  <label class="fld" id="txPayW"><span>Pagamento</span><select id="txPay"></select></label>
- <div class="fld" id="txRepW"><span>Repetição</span>
-  <div class="seg repseg" id="txRep"><button type="button" data-r="once">Única</button><button type="button" data-r="inst">Parcelada</button><button type="button" data-r="fixed">Fixa</button></div>
- </div>
  <div class="row2" id="txInstW"><label class="fld"><span>Nº de parcelas</span><input type="number" id="txN" min="2" max="72" value="2"></label><label class="fld"><span>O valor digitado é</span><select id="txInstMode"><option value="total">o total da compra</option><option value="each">o valor de cada parcela</option></select></label></div>
  <div class="row2" id="txFixW"><label class="fld"><span>Frequência</span><select id="txEvery"><option value="1">Todo mês</option><option value="2">A cada 2 meses</option><option value="3">A cada 3 meses</option><option value="6">A cada 6 meses</option><option value="12">Uma vez por ano</option></select></label><label class="fld"><span>Até (opcional)</span><input type="month" id="txEnd"></label></div>
  <div class="note" id="txNote" hidden></div>
@@ -671,7 +673,7 @@ function rHome(){
  const committed=s.inc>0?Math.min(100,(s.out/s.inc)*100):0;
  const resPct=s.inc>0?Math.min(100-committed,(s.reserve/s.inc)*100):0;
  const empty=!S.tx.length&&!S.fixed.length;
- let h=`<div class="bar">${monthNav()}<span class="grow"></span><button class="btn ghost sm" data-a="import">📄 Importar fatura</button><button class="btn ghost sm hide-sm" data-a="newfixed">+ Conta fixa</button></div>`;
+ let h=`<div class="bar">${monthNav()}<span class="grow"></span><button class="btn ghost sm hide-sm" data-a="import">📄 Importar fatura</button><button class="btn sm hide-sm" data-a="newtx" data-k="in">+ Entrada</button><button class="btn sm hide-sm" data-a="newtx" data-k="out">+ Gasto</button></div>`;
  if(empty)h+=`<div class="panel" style="margin-bottom:16px"><div class="empty" style="padding:14px"><b>Bem-vinda! 🪴</b>Comece cadastrando suas <b>entradas fixas</b> (salário) e <b>gastos fixos</b> (aluguel, contas, assinaturas). Depois é só lançar os gastos do dia a dia — a previsão dos próximos meses se monta sozinha.<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" data-a="newfixed">Cadastrar conta fixa</button><button class="btn ghost" data-a="tab" data-t="set">Ajustar saldo e cartões</button></div></div></div>`;
  h+=`<div class="grid g2"><div class="grid" style="align-content:start">
  <section class="hero ${neg?'bad':''}">
@@ -760,7 +762,7 @@ function rTx(){
  items=items.filter(i=>f==='all'||(f==='in'&&i.kind==='in')||(f==='out'&&i.kind==='out')||(f==='fixed'&&i.src==='fixed')||(f==='inst'&&i.inst)||(f==='card'&&i.pay&&card(i.pay))||(f==='open'&&!i.paid));
  if(q)items=items.filter(i=>(i.name+' '+cat(i.cat).name).toLowerCase().includes(q));
  const inc=items.filter(i=>i.kind==='in').reduce((a,i)=>a+i.amount,0),out=items.filter(i=>i.kind==='out').reduce((a,i)=>a+i.amount,0);
- let h=`<div class="bar">${monthNav()}<span class="grow"></span><button class="btn ghost sm" data-a="import">📄 Importar fatura</button><span class="hint"><span class="pos">+${money(inc)}</span> · <span class="neg">−${money(out)}</span></span></div>
+ let h=`<div class="bar">${monthNav()}<span class="grow"></span><button class="btn ghost sm" data-a="import">📄 Importar fatura</button><button class="btn sm hide-sm" data-a="newtx" data-k="in">+ Entrada</button><button class="btn sm hide-sm" data-a="newtx" data-k="out">+ Gasto</button><span class="hint hide-sm"><span class="pos">+${money(inc)}</span> · <span class="neg">−${money(out)}</span></span></div>
  <div class="bar"><div class="seg" style="overflow-x:auto;max-width:100%">${[['all','Tudo'],['out','Saídas'],['in','Entradas'],['fixed','Fixos'],['inst','Parcelas'],['card','Cartão'],['open','Pendentes']].map(([k,l])=>`<button data-a="filter" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>
  <input type="search" class="search" id="q" placeholder="🔎 Buscar…" value="${esc(ui.q)}" aria-label="Buscar"></div>`;
  if(!items.length)return h+`<div class="panel"><div class="empty"><b>Nada por aqui</b>${q||f!=='all'?'Nenhum lançamento com esse filtro.':'Toque no <b>+</b> para lançar um gasto ou entrada.'}</div></div>`;
@@ -962,6 +964,7 @@ $('#out').addEventListener('click',e=>{
  else if(a==='cardview'){ui.tab='tx';ui.filter='card';saveUI();render();scrollTo(0,0)}
  else if(a==='open')openItem(el.dataset.k);
  else if(a==='newfixed')openFixed(null);
+ else if(a==='newtx')openTx(null,{kind:el.dataset.k});
  else if(a==='import')openImport();
  else if(a==='editfixed')openFixed(S.fixed.find(f=>f.id===el.dataset.id));
  else if(a==='newgoal')openGoal(null);
@@ -1023,7 +1026,7 @@ let editTx=null;
 function openTx(t,pre={}){
  editTx=t;
  const kind=t?t.kind:pre.kind||'out';
- $('#txTitle').textContent=t?'Editar lançamento':'Novo lançamento';
+ $('#txTitle').textContent=t?'Editar lançamento':'Adicionar';
  segPick('#txKind','k',kind);
  $('#txAmt').value=t?toInput(t.amount):pre.amount?toInput(pre.amount):'';
  $('#txDesc').value=t?t.desc:'';
@@ -1031,7 +1034,7 @@ function openTx(t,pre={}){
  const defDate=ui.ym===curYM()?today():ui.ym+'-01';
  $('#txDate').value=t?t.date:pre.date||defDate;
  fillPay('#txPay',t?t.pay:'');
- segPick('#txRep','r',t?(t.n>1?'inst':'once'):pre.n>1?'inst':'once');
+ segPick('#txRep','r',t?(t.n>1?'inst':'once'):pre.rep||(pre.n>1?'inst':'once'));
  $('#txN').value=t?Math.max(2,t.n):Math.max(2,pre.n||2);$('#txInstMode').value='total';
  $('#txEvery').value='1';$('#txEnd').value='';
  $('#txPaid').checked=t?!!t.paid:$('#txDate').value<=today();
@@ -1046,6 +1049,7 @@ function txUI(){
  $('#txFixW').style.display=rep==='fixed'?'':'none';
  $('#txPaidW').style.display=rep==='fixed'||isCard||(rep==='inst'&&editTx)?'none':'';
  $('#txPayW').style.display=kind==='in'?'none':'';
+ $('#txRepHint').textContent=rep==='fixed'?(kind==='in'?'Se repete todo mês (ex.: salário). Aparece em Fixos e na previsão.':'Se repete todo mês (ex.: aluguel, internet, assinaturas). Aparece em Fixos e na previsão.'):rep==='inst'?'Compra dividida em parcelas que entram nos próximos meses.':(kind==='in'?'Acontece só uma vez (ex.: freela, venda, reembolso, presente).':'Acontece só uma vez (ex.: mercado, farmácia, restaurante, Uber).');
  $('#txDateL').textContent=rep==='fixed'?'Primeira data':rep==='inst'?'Data da compra':'Data';
  $('#txPaidL').textContent=kind==='in'?'Já recebi':rep==='inst'?'1ª parcela já paga':'Já foi pago';
  const amt=parseMoney($('#txAmt').value),n=+$('#txN').value||2,note=$('#txNote');
