@@ -1,0 +1,27 @@
+# Minhas finanças 🪴
+
+App pessoal de finanças com foco em **previsibilidade**: quanto sobra (ou falta) neste mês e como ficam os próximos.
+Mesmo formato do *Minhas tarefas*: um `index.html` + funções em `/api` na Vercel + dados no Neon.
+
+## O que tem
+- **Resumo do mês**: quanto vai sobrar/faltar, % da renda comprometida, quanto dá para gastar por dia, contas a pagar/receber com check de pago, faturas do cartão, saldo projetado no fim do mês.
+- **Lançamentos**: entradas e saídas únicas, **parceladas** e **fixas**; filtros (fixos, parcelas, cartão, pendentes) e busca. Lembra categoria/cartão pela descrição.
+- **Fixos**: salário, aluguel, contas, assinaturas — mensais, bimestrais, trimestrais, semestrais ou anuais (IPVA, IPTU). Dá para mudar o valor só de um mês (ex.: conta de luz) ou pular um mês.
+- **Cartões de crédito**: dia de fechamento e vencimento; cada compra cai na fatura certa e as parcelas se distribuem pelas faturas.
+- **Previsão** (6, 12 ou 24 meses): entradas × saídas, saldo projetado, tabela mês a mês, e o simulador **“E se…?”** (ex.: “e se eu comprar algo de R$ 3.000 em 10x?”).
+- **Orçamentos por categoria** para os gastos do dia a dia, que viram reserva nos meses futuros (ou use a média dos últimos 3 meses).
+- **Metas**: reserva de emergência, viagem… com aporte mensal que entra na previsão.
+- **Insights**: parcelas terminando, custo anual das assinaturas, comparação com o mês anterior, regra 50/30/20, aviso de mês no vermelho.
+- Modo escuro, modo privacidade (👁 esconde os valores), backup JSON e exportação CSV, desfazer, atalho `N`.
+
+## Publicar
+1. **GitHub**: envie esta pasta para um repositório (ex.: `minhas-financas`).
+2. **Vercel** → Add New → Project → importe o repositório (sem build, Framework “Other”).
+3. Em Settings → Environment Variables, cadastre:
+   - `DATABASE_URL`: connection string do Neon (pode ser o mesmo banco dos outros apps; este usa a tabela `financas_data`, criada sozinha).
+   - `APP_PASSWORD`: a senha para entrar.
+   - `SESSION_SECRET`: um texto longo e aleatório (ex.: gere com `openssl rand -base64 32`).
+4. Faça o Redeploy e entre com a senha.
+
+## Como os dados são guardados
+Tudo fica num único JSON na linha `main` da tabela `financas_data` (e uma cópia no navegador). O app sincroniza a cada alteração e busca atualizações de outros aparelhos a cada 5 segundos.
