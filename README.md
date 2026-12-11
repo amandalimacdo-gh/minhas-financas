@@ -8,6 +8,7 @@ Mesmo formato do *Minhas tarefas*: um `index.html` + funções em `/api` na Verc
 - **Lançamentos**: entradas e saídas únicas, **parceladas** e **fixas**; filtros (fixos, parcelas, cartão, pendentes) e busca. Lembra categoria/cartão pela descrição.
 - **Fixos**: salário, aluguel, contas, assinaturas — mensais, bimestrais, trimestrais, semestrais ou anuais (IPVA, IPTU). Dá para mudar o valor só de um mês (ex.: conta de luz) ou pular um mês.
 - **Cartões de crédito**: dia de fechamento e vencimento; cada compra cai na fatura certa e as parcelas se distribuem pelas faturas.
+- **Importar fatura (PDF)**: envie o PDF do cartão (inclusive com senha) e confira os lançamentos antes de importar. Lê datas, valores, parcelas (as restantes entram nos próximos meses), tarifas e estornos; sugere categorias; detecta duplicados e contas fixas já cadastradas; confere a soma com o total da fatura. Dois modos: **com IA** (Claude via Vercel AI Gateway, mais preciso) ou **só no aparelho** (nada sai do celular).
 - **Previsão** (6, 12 ou 24 meses): entradas × saídas, saldo projetado, tabela mês a mês, e o simulador **“E se…?”** (ex.: “e se eu comprar algo de R$ 3.000 em 10x?”).
 - **Orçamentos por categoria** para os gastos do dia a dia, que viram reserva nos meses futuros (ou use a média dos últimos 3 meses).
 - **Metas**: reserva de emergência, viagem… com aporte mensal que entra na previsão.
@@ -22,6 +23,11 @@ Mesmo formato do *Minhas tarefas*: um `index.html` + funções em `/api` na Verc
    - `APP_PASSWORD`: a senha para entrar.
    - `SESSION_SECRET`: um texto longo e aleatório (ex.: gere com `openssl rand -base64 32`).
 4. Faça o Redeploy e entre com a senha.
+
+### Leitura de fatura com IA (opcional)
+O modo “com IA” usa o **Vercel AI Gateway**, que autentica sozinho nos deploys da Vercel (sem chave para configurar). Basta o AI Gateway estar disponível no seu time da Vercel (aba **AI Gateway** no painel; há créditos gratuitos mensais). Cada fatura custa poucos centavos de dólar.
+- Modelo padrão: `anthropic/claude-sonnet-5.5`. Para trocar, crie a variável `AI_GATEWAY_MODEL`.
+- Sem o AI Gateway, o app usa automaticamente a leitura no aparelho.
 
 ## Como os dados são guardados
 Tudo fica num único JSON na linha `main` da tabela `financas_data` (e uma cópia no navegador). O app sincroniza a cada alteração e busca atualizações de outros aparelhos a cada 5 segundos.
